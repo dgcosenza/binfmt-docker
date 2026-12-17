@@ -1,0 +1,27 @@
+{
+  "image": "dgcosenza/binfmt",
+  "upstream_name": "tonistiigi/binfmt + qemu/qemu",
+  "upstream_license": "MIT AND GPL-2.0-only",
+  "packaging_license": "MIT",
+  "upstream_version": "v11.0.2",
+  "upstream_commit": "e41434fefad6aee7b01fbe5efc1c4b6f6c735fff",
+  "changelog_version": "v11.0.2",
+  "architectures": ["linux/amd64", "linux/arm64"],
+  "sizes_mb": {},
+  "signed": true,
+  "slsa_provenance": true,
+  "components": {
+    "QEMU": "v11.0.2",
+    "binfmt": "e41434f",
+    "Go toolchain": "1.27.5",
+    "Runtime base": "scratch (static binaries)"
+  },
+  "base_image": "scratch",
+  "base_digest": "sha256:469c9ea410b9215eaee7976ba6c0639039b444be8e5d638f7abbada189971eb2",
+  "build_date": "2026-12-17",
+  "built_at_utc": "",
+  "image_digest": "",
+  "ghcr_digest": "",
+  "fixable_critical_high": 0,
+  "unfixed_cves": []
+}

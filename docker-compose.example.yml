@@ -1,0 +1,9 @@
+services:
+  binfmt:
+    image: dgcosenza/binfmt:latest
+    container_name: binfmt-install
+    privileged: true
+    restart: "no"
+    command:
+      - "--install"
+      - "all"

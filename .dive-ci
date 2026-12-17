@@ -1,0 +1,4 @@
+# Strict efficiency gate for scratch-based static binary image (>= 95% efficiency).
+rules:
+  lowestEfficiency: 0.95
+  highestUserWastedPercent: 0.10

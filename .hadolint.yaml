@@ -1,0 +1,4 @@
+# Daily --no-cache security rebuilds intentionally pull latest Alpine 3.23
+# builder security patches via apk rather than pinning stale distro versions.
+ignored:
+  - DL3018
