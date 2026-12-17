@@ -129,7 +129,7 @@ ENV CGO_ENABLED=0 \
     GOTOOLCHAIN=local \
     GOFIPS140=off
 
-RUN SHORT_REV="${BINFMT_COMMIT:0:7}" \
+RUN SHORT_REV="$(printf '%s' "${BINFMT_COMMIT}" | cut -c1-7)" \
     && mkdir -p /out \
     && GOARCH="${TARGETARCH:-amd64}" go build -trimpath \
       -ldflags="-s -w -X 'main.revision=${SHORT_REV}' -X 'main.qemuVersion=${QEMU_VERSION}'" \
