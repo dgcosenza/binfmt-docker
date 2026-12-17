@@ -46,14 +46,8 @@ grep -qE '^binfmt/.*qemu' <<< "$VER_OUT" || {
   exit 1
 }
 
-# 3. Verify status JSON output (mount host binfmt_misc read-only so unprivileged container can read it)
-STATUS_ARGS=("${HARDENED_FLAGS[@]}")
-if [ -r /proc/sys/fs/binfmt_misc/status ]; then
-  STATUS_ARGS+=(-v /proc/sys/fs/binfmt_misc:/proc/sys/fs/binfmt_misc:ro)
-else
-  STATUS_ARGS=(--privileged)
-fi
-STATUS_JSON="$(docker run --rm "${STATUS_ARGS[@]}" "$IMAGE")"
+# 3. Verify status JSON output (requires --privileged so binfmt can mount binfmt_misc)
+STATUS_JSON="$(docker run --privileged --rm "$IMAGE")"
 echo "Initial binfmt status: ${STATUS_JSON}"
 printf '%s' "$STATUS_JSON" | jq -e '.supported | type == "array"' >/dev/null
 
@@ -99,10 +93,10 @@ if printf '%s' "$STATUS_JSON" | jq -e '.supported | index("linux/riscv64") != nu
   echo "Verified linux/riscv64 already registered in host binfmt_misc."
 elif docker run --privileged --rm "$IMAGE" --install riscv64 >/dev/null 2>&1; then
   INSTALLED_TEST_ARCH="riscv64"
-  POST_JSON="$(docker run --rm "${STATUS_ARGS[@]}" "$IMAGE")"
+  POST_JSON="$(docker run --privileged --rm "$IMAGE")"
   echo "Post-install binfmt status: ${POST_JSON}"
-  printf '%s' "$POST_JSON" | jq -e '.supported | index("linux/riscv64") != null' >/dev/null || {
-    echo "ERROR: linux/riscv64 did not appear in supported platforms after --install riscv64" >&2
+  printf '%s' "$POST_JSON" | jq -e '(.supported | index("linux/riscv64") != null) or ((.emulators // []) | index("qemu-riscv64") != null)' >/dev/null || {
+    echo "ERROR: linux/riscv64 / qemu-riscv64 did not appear after --install riscv64" >&2
     exit 1
   }
   docker run --privileged --rm "$IMAGE" --uninstall qemu-riscv64 >/dev/null

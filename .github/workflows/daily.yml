@@ -870,7 +870,7 @@ jobs:
                 "QEMU": $upstream_version,
                 "binfmt": $binfmt_short,
                 "Go toolchain": $go_version,
-                "Runtime base": "scratch (static binaries)"
+                "Base OS": "scratch (static binaries)"
               },
               base_image: "scratch",
               base_digest: $base_digest,

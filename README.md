@@ -92,11 +92,17 @@ Identical multi-arch OCI digests are published to **Docker Hub** (`dgcosenza/bin
 docker run --privileged --rm dgcosenza/binfmt:latest --install all
 ```
 
-### Check currently registered architectures (read-only, unprivileged)
+### Check currently registered architectures
+
+```bash
+docker run --privileged --rm dgcosenza/binfmt:latest
+```
+
+### Check version (read-only, unprivileged)
 
 ```bash
 docker run --rm --read-only --cap-drop ALL --security-opt no-new-privileges:true \
-  dgcosenza/binfmt:latest
+  dgcosenza/binfmt:latest --version
 ```
 
 ### Use in GitHub Actions with `docker/setup-qemu-action`
