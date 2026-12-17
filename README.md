@@ -56,8 +56,15 @@ A source-built, multi-arch, `scratch`-based container image for **cross-platform
 | QEMU | `v11.0.2` |
 | binfmt | `e41434f` |
 | Go toolchain | `1.27.5` |
-| Runtime base | `scratch (static binaries)` |
+| Base OS | `scratch (static binaries)` |
 | Architectures | `linux/amd64, linux/arm64` |
+| Uncompressed size (per arch) | `amd64: 31.3 MB, arm64: 79.8 MB` |
+| Last verified build (UTC) | `2026-12-17` |
+| Published multi-arch digest | `dgcosenza/binfmt@sha256:5125a802a1faa605605bcd9eecf710906b03b607f755cb397cfe4d4764149c69` |
+| GHCR mirror | `ghcr.io/dgcosenza/binfmt@sha256:5125a802a1faa605605bcd9eecf710906b03b607f755cb397cfe4d4764149c69` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/binfmt@sha256:5125a802a1faa605605bcd9eecf710906b03b607f755cb397cfe4d4764149c69` |
+| Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
+| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (0 upstream-unfixed) |
 <!-- versions:end -->
 
 ---
