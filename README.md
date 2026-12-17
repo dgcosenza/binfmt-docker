@@ -8,6 +8,7 @@
 
 [![Trivy + Grype CVEs](https://img.shields.io/endpoint?url=https%3A%2F%2Fdgcosenza.github.io%2Fbadges%2Fbinfmt%2Fcves.json&logo=trivy&logoColor=white)](https://github.com/dgcosenza/binfmt-docker/security/code-scanning)
 [![Supply Chain: Cosign + SLSA L3 + SBOM](https://img.shields.io/endpoint?url=https%3A%2F%2Fdgcosenza.github.io%2Fbadges%2Fbinfmt%2Fsupply-chain.json)](https://github.com/dgcosenza/binfmt-docker/attestations)
+[![Rootless Runtime](https://img.shields.io/endpoint?url=https%3A%2F%2Fdgcosenza.github.io%2Fbadges%2Fbinfmt%2Frootless.json&logo=linux&logoColor=white)](https://github.com/dgcosenza/binfmt-docker/blob/main/Dockerfile)
 [![SBOM: SPDX + CycloneDX](https://img.shields.io/badge/SBOM-SPDX%20%2B%20CycloneDX-2ea44f?logo=dependabot&logoColor=white)](https://github.com/dgcosenza/binfmt-docker/releases/latest)
 [![Dive Efficiency >= 95%](https://img.shields.io/badge/dive%20efficiency-%E2%89%A595%25-brightgreen?logo=docker&logoColor=white)](https://github.com/dgcosenza/binfmt-docker/blob/main/.dive-ci)
 [![Base: scratch](https://img.shields.io/badge/base-scratch%20(static)-007ec6?logo=linux&logoColor=white)](https://github.com/dgcosenza/binfmt-docker/blob/main/Dockerfile)
@@ -20,7 +21,7 @@
 [![Latest Release](https://img.shields.io/github/v/release/dgcosenza/binfmt-docker?label=version&logo=github)](https://github.com/dgcosenza/binfmt-docker/releases/latest)
 [![Release Date](https://img.shields.io/github/release-date/dgcosenza/binfmt-docker?label=released&logo=github)](https://github.com/dgcosenza/binfmt-docker/releases/latest)
 [![Last Commit](https://img.shields.io/github/last-commit/dgcosenza/binfmt-docker?logo=github)](https://github.com/dgcosenza/binfmt-docker/commits/main)
-[![Docker Pulls](https://img.shields.io/docker/pulls/dgcosenza/binfmt?logo=docker&logoColor=white)](https://hub.docker.com/r/dgcosenza/binfmt)
+[![Docker Pulls](https://img.shields.io/docker/pulls/dgcosenza/binfmt?label=docker%20pulls&logo=docker&logoColor=white)](https://hub.docker.com/r/dgcosenza/binfmt)
 [![Docker Image Size](https://img.shields.io/docker/image-size/dgcosenza/binfmt/latest?logo=docker&logoColor=white)](https://hub.docker.com/r/dgcosenza/binfmt)
 [![Registries: Docker Hub + GHCR + GitLab](https://img.shields.io/badge/registries-Docker%20Hub%20%2B%20GHCR%20%2B%20GitLab-2496ED?logo=docker&logoColor=white)](https://github.com/dgcosenza/binfmt-docker/pkgs/container/binfmt)
 [![Packaging License: MIT](https://img.shields.io/badge/packaging-MIT-blue?logo=opensourceinitiative&logoColor=white)](https://github.com/dgcosenza/binfmt-docker/blob/main/LICENSE)
