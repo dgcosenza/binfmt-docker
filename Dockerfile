@@ -129,7 +129,15 @@ ENV CGO_ENABLED=0 \
     GOTOOLCHAIN=local \
     GOFIPS140=off
 
+# hadolint ignore=DL3062
 RUN SHORT_REV="$(printf '%s' "${BINFMT_COMMIT}" | cut -c1-7)" \
+    && rm -rf vendor \
+    && go get \
+      github.com/moby/buildkit@latest \
+      go.opentelemetry.io/otel@latest \
+      go.opentelemetry.io/otel/trace@latest \
+      golang.org/x/sys@latest \
+    && go mod tidy \
     && mkdir -p /out \
     && GOARCH="${TARGETARCH:-amd64}" go build -trimpath \
       -ldflags="-s -w -X 'main.revision=${SHORT_REV}' -X 'main.qemuVersion=${QEMU_VERSION}'" \
