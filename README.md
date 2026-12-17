@@ -6,8 +6,8 @@
 [![Static Security](https://github.com/dgcosenza/binfmt-docker/actions/workflows/static-security.yml/badge.svg)](https://github.com/dgcosenza/binfmt-docker/actions/workflows/static-security.yml)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/dgcosenza/binfmt-docker/badge)](https://scorecard.dev/viewer/?uri=github.com/dgcosenza/binfmt-docker)
 
-[![Trivy + Grype: 0 Fixable CVEs](https://img.shields.io/endpoint?url=https://dgcosenza.github.io/badges/cves.json)](https://dgcosenza.github.io/)
-[![Cosign + SLSA Build L3](https://img.shields.io/endpoint?url=https://dgcosenza.github.io/badges/supply-chain.json)](https://dgcosenza.github.io/)
+[![Trivy + Grype CVEs](https://img.shields.io/endpoint?url=https%3A%2F%2Fdgcosenza.github.io%2Fbadges%2Fbinfmt%2Fcves.json&logo=trivy&logoColor=white)](https://github.com/dgcosenza/binfmt-docker/security/code-scanning)
+[![Supply Chain: Cosign + SLSA L3 + SBOM](https://img.shields.io/endpoint?url=https%3A%2F%2Fdgcosenza.github.io%2Fbadges%2Fbinfmt%2Fsupply-chain.json)](https://github.com/dgcosenza/binfmt-docker/attestations)
 [![SBOM: SPDX + CycloneDX](https://img.shields.io/badge/SBOM-SPDX%20%2B%20CycloneDX-2ea44f?logo=dependabot&logoColor=white)](https://github.com/dgcosenza/binfmt-docker/releases/latest)
 [![Dive Efficiency >= 95%](https://img.shields.io/badge/dive%20efficiency-%E2%89%A595%25-brightgreen?logo=docker&logoColor=white)](https://github.com/dgcosenza/binfmt-docker/blob/main/.dive-ci)
 [![Base: scratch](https://img.shields.io/badge/base-scratch%20(static)-007ec6?logo=linux&logoColor=white)](https://github.com/dgcosenza/binfmt-docker/blob/main/Dockerfile)

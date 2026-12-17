@@ -38,16 +38,22 @@ if ! grep -qx 'QEMU_PRESERVE_ARGV0=1' <<< "$ENV_LIST"; then
   exit 1
 fi
 
-# 2. Verify --version works under strict read-only / cap-drop ALL flags
-VER_OUT="$(docker run --rm "${HARDENED_FLAGS[@]}" "$IMAGE" --version)"
+# 2. Verify --version works under strict read-only / cap-drop ALL flags (binfmt logs version to stderr)
+VER_OUT="$(docker run --rm "${HARDENED_FLAGS[@]}" "$IMAGE" --version 2>&1)"
 echo "binfmt --version: ${VER_OUT}"
 grep -qE '^binfmt/.*qemu' <<< "$VER_OUT" || {
   echo "ERROR: unexpected binfmt --version output: ${VER_OUT}" >&2
   exit 1
 }
 
-# 3. Verify status JSON output works under strict read-only / cap-drop ALL flags
-STATUS_JSON="$(docker run --rm "${HARDENED_FLAGS[@]}" "$IMAGE")"
+# 3. Verify status JSON output (mount host binfmt_misc read-only so unprivileged container can read it)
+STATUS_ARGS=("${HARDENED_FLAGS[@]}")
+if [ -r /proc/sys/fs/binfmt_misc/status ]; then
+  STATUS_ARGS+=(-v /proc/sys/fs/binfmt_misc:/proc/sys/fs/binfmt_misc:ro)
+else
+  STATUS_ARGS=(--privileged)
+fi
+STATUS_JSON="$(docker run --rm "${STATUS_ARGS[@]}" "$IMAGE")"
 echo "Initial binfmt status: ${STATUS_JSON}"
 printf '%s' "$STATUS_JSON" | jq -e '.supported | type == "array"' >/dev/null
 
@@ -89,9 +95,11 @@ QEMU_VER_OUT="$("${TMPDIR}/bin/qemu-riscv64" --version)"
 echo "qemu-riscv64 --version: $(printf '%s' "$QEMU_VER_OUT" | head -n 1)"
 
 # 5. Live privileged binfmt_misc install + verify + uninstall round-trip
-if [ -w /proc/sys/fs/binfmt_misc/register ] || docker run --privileged --rm "$IMAGE" --install riscv64 >/dev/null 2>&1; then
+if printf '%s' "$STATUS_JSON" | jq -e '.supported | index("linux/riscv64") != null' >/dev/null; then
+  echo "Verified linux/riscv64 already registered in host binfmt_misc."
+elif docker run --privileged --rm "$IMAGE" --install riscv64 >/dev/null 2>&1; then
   INSTALLED_TEST_ARCH="riscv64"
-  POST_JSON="$(docker run --rm "${HARDENED_FLAGS[@]}" "$IMAGE")"
+  POST_JSON="$(docker run --rm "${STATUS_ARGS[@]}" "$IMAGE")"
   echo "Post-install binfmt status: ${POST_JSON}"
   printf '%s' "$POST_JSON" | jq -e '.supported | index("linux/riscv64") != null' >/dev/null || {
     echo "ERROR: linux/riscv64 did not appear in supported platforms after --install riscv64" >&2

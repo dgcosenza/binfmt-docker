@@ -297,7 +297,7 @@ jobs:
         run: |
           set -euo pipefail
           IMG="${IMAGE_NAME}:ci-candidate-${ARCH}"
-          BINFMT_VER="$(docker run --rm --read-only --cap-drop ALL "$IMG" --version | tr -d '\r\n')"
+          BINFMT_VER="$(docker run --rm --read-only --cap-drop ALL "$IMG" --version 2>&1 | tr -d '\r\n')"
           SIZE_BYTES="$(docker image inspect --format='{{.Size}}' "$IMG")"
           SIZE_MB="$(python3 -c "print(f'{int(${SIZE_BYTES})/1000000:.1f}')")"
           echo "binfmt_version=${BINFMT_VER}" >> "$GITHUB_OUTPUT"
