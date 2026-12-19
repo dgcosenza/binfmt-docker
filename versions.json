@@ -4,7 +4,7 @@
   "upstream_license": "MIT AND GPL-2.0-only",
   "packaging_license": "MIT",
   "upstream_version": "v11.0.2",
-  "upstream_commit": "2484984d08d7334c8f5d83d556037974988c821e",
+  "upstream_commit": "a46ec133ba5938f4c055c89798932c774f5f5c28",
   "changelog_version": "v11.0.2",
   "architectures": [
     "linux/amd64",
@@ -18,16 +18,16 @@
   "slsa_provenance": true,
   "components": {
     "QEMU": "v11.0.2",
-    "binfmt": "2484984",
+    "binfmt": "a46ec13",
     "Go toolchain": "1.27.5",
     "Base OS": "scratch (static binaries)"
   },
   "base_image": "scratch",
   "base_digest": "sha256:469c9ea410b9215eaee7976ba6c0639039b444be8e5d638f7abbada189971eb2",
-  "build_date": "2026-12-18",
-  "built_at_utc": "2026-12-18T10:48:09Z",
-  "image_digest": "dgcosenza/binfmt@sha256:04231d12b8e7fad94519d3a31d1b13ddcec86a37cc236d9c49a83b152678702f",
-  "ghcr_digest": "ghcr.io/dgcosenza/binfmt@sha256:04231d12b8e7fad94519d3a31d1b13ddcec86a37cc236d9c49a83b152678702f",
+  "build_date": "2026-12-19",
+  "built_at_utc": "2026-12-19T10:17:49Z",
+  "image_digest": "dgcosenza/binfmt@sha256:eb0c15a1c7e05363385ee273c006cfcc5dd8caa53c80132fd1c322e3a34f928e",
+  "ghcr_digest": "ghcr.io/dgcosenza/binfmt@sha256:eb0c15a1c7e05363385ee273c006cfcc5dd8caa53c80132fd1c322e3a34f928e",
   "fixable_critical_high": 0,
   "unfixed_cves": []
 }
