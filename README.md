@@ -29,6 +29,7 @@
 [![Upstream License](https://img.shields.io/badge/upstream-MIT%20%2B%20GPL--2.0-green?logo=opensourceinitiative&logoColor=white)](https://github.com/tonistiigi/binfmt/blob/master/LICENSE)
 [![GitHub Issues](https://img.shields.io/github/issues/dgcosenza/binfmt-docker?logo=github)](https://github.com/dgcosenza/binfmt-docker/issues)
 [![FNX Labs Catalog](https://img.shields.io/badge/catalog-FNX%20Labs-0b1020?logo=githubpages&logoColor=white)](https://dgcosenza.github.io/)
+[![Retention Policy](https://img.shields.io/endpoint?url=https%3A%2F%2Fdgcosenza.github.io%2Fbadges%2Fcatalog%2Fretention.json)](https://dgcosenza.github.io/#retention-policy)
 
 A source-built, multi-arch, `scratch`-based container image for **cross-platform `binfmt_misc` installation and static QEMU user-mode emulation** (drop-in replacement for `tonistiigi/binfmt`), maintained by **Daniel G. Cosenza from FNX Labs**.
 
@@ -85,6 +86,8 @@ Identical multi-arch OCI digests are published to **Docker Hub** (`dgcosenza/bin
 | `qemu-v<version>` | Moving | Latest verified rebuild of that QEMU release. |
 | `latest` | Moving | Latest verified multi-arch build tracking upstream `tonistiigi/binfmt` and QEMU. |
 
+
+**Retention policy:** Floating/series tags (`latest`, version series) and GitHub Releases are kept indefinitely; current + 2 prior upstream versions are protected; daily `*-YYYYMMDD` snapshots are retained for **30 days** (min 14) and `sha-*` tags for **14 days** (min 7), pruned weekly on Sundays — see the [FNX Labs Retention & Cleanup Policy](https://dgcosenza.github.io/#retention-policy).
 ---
 
 ## Supported Architectures
