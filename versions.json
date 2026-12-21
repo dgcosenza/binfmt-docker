@@ -24,10 +24,10 @@
   },
   "base_image": "scratch",
   "base_digest": "sha256:469c9ea410b9215eaee7976ba6c0639039b444be8e5d638f7abbada189971eb2",
-  "build_date": "2026-12-20",
-  "built_at_utc": "2026-12-20T10:25:09Z",
-  "image_digest": "dgcosenza/binfmt@sha256:ae4a4a148cfebac1ab563044459e30c5ae5d87f9d243d4f192d674f34a737976",
-  "ghcr_digest": "ghcr.io/dgcosenza/binfmt@sha256:ae4a4a148cfebac1ab563044459e30c5ae5d87f9d243d4f192d674f34a737976",
+  "build_date": "2026-12-21",
+  "built_at_utc": "2026-12-21T12:19:48Z",
+  "image_digest": "dgcosenza/binfmt@sha256:3ddb318d6b4e3f16ea99b357bd661fed58ee608e7088007263df8a8593dd8e8c",
+  "ghcr_digest": "ghcr.io/dgcosenza/binfmt@sha256:3ddb318d6b4e3f16ea99b357bd661fed58ee608e7088007263df8a8593dd8e8c",
   "fixable_critical_high": 0,
   "unfixed_cves": []
 }
