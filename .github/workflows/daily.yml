@@ -3,7 +3,7 @@ name: Daily Binfmt image
 on:
   schedule:
     # Daily rebuild at 10:07 UTC to pick up QEMU / tonistiigi/binfmt updates,
-    # Alpine 3.23 builder security patches, and patched Go toolchains.
+    # Alpine 3.25 builder security patches, and patched Go toolchains.
     - cron: '7 10 * * *'
   push:
     branches:
@@ -47,7 +47,7 @@ concurrency:
 
 env:
   IMAGE_NAME: dgcosenza/binfmt
-  QEMU_VERSION_DEFAULT: 'v11.0.2'
+  QEMU_VERSION_DEFAULT: 'v11.1.4'
   BINFMT_COMMIT_DEFAULT: 'e41434fefad6aee7b01fbe5efc1c4b6f6c735fff'
   GO_VERSION_DEFAULT: '1.27.5'
 
@@ -190,14 +190,14 @@ jobs:
           GO_BASE="golang:${GO_VERSION}-trixie"
           [ -n "$GO_DIGEST" ] && GO_BASE="${GO_BASE}@${GO_DIGEST}"
 
-          ALPINE_DIGEST="$(curl -fsSL "https://hub.docker.com/v2/repositories/library/alpine/tags/3.23" \
+          ALPINE_DIGEST="$(curl -fsSL "https://hub.docker.com/v2/repositories/library/alpine/tags/3.25" \
             | jq -r '.digest // empty')"
-          ALPINE_BASE="alpine:3.23"
+          ALPINE_BASE="alpine:3.25"
           [ -n "$ALPINE_DIGEST" ] && ALPINE_BASE="${ALPINE_BASE}@${ALPINE_DIGEST}"
 
-          XX_DIGEST="$(curl -fsSL "https://hub.docker.com/v2/repositories/tonistiigi/xx/tags/1.9.0" \
+          XX_DIGEST="$(curl -fsSL "https://hub.docker.com/v2/repositories/tonistiigi/xx/tags/1.10.0" \
             | jq -r '.digest // empty')"
-          XX_BASE="tonistiigi/xx:1.9.0"
+          XX_BASE="tonistiigi/xx:1.10.0"
           [ -n "$XX_DIGEST" ] && XX_BASE="${XX_BASE}@${XX_DIGEST}"
 
           BUILD_DATE="$(date -u +%Y%m%d)"
@@ -221,7 +221,7 @@ jobs:
               echo "- Go toolchain updated from ${PREV_GO} to ${GO_VERSION}."
             fi
             if [ -n "$ALPINE_DIGEST" ] && [ -n "$PREV_BASE" ] && [ "$ALPINE_DIGEST" != "$PREV_BASE" ]; then
-              echo "- Refreshed alpine:3.23 static-builder digest."
+              echo "- Refreshed alpine:3.25 static-builder digest."
             fi
           } > upstream-changes.md
 
