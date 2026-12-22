@@ -3,31 +3,31 @@
   "upstream_name": "tonistiigi/binfmt + qemu/qemu",
   "upstream_license": "MIT AND GPL-2.0-only",
   "packaging_license": "MIT",
-  "upstream_version": "v11.0.2",
+  "upstream_version": "v11.1.4",
   "upstream_commit": "1f348097e6edda9d2106ca20ce3c38abd15d831d",
-  "changelog_version": "v11.0.2",
+  "changelog_version": "v11.1.4",
   "architectures": [
     "linux/amd64",
     "linux/arm64"
   ],
   "sizes_mb": {
-    "amd64": "31.3",
-    "arm64": "79.8"
+    "amd64": "31.6",
+    "arm64": "80.3"
   },
   "signed": true,
   "slsa_provenance": true,
   "components": {
-    "QEMU": "v11.0.2",
+    "QEMU": "v11.1.4",
     "binfmt": "1f34809",
     "Go toolchain": "1.27.5",
     "Base OS": "scratch (static binaries)"
   },
   "base_image": "scratch",
-  "base_digest": "sha256:469c9ea410b9215eaee7976ba6c0639039b444be8e5d638f7abbada189971eb2",
+  "base_digest": "sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e",
   "build_date": "2026-12-22",
-  "built_at_utc": "2026-12-22T17:29:06Z",
-  "image_digest": "dgcosenza/binfmt@sha256:fd861da7b16b82acb69e9daff782d79a7c661ff46058df6e0bd3528339dd98c0",
-  "ghcr_digest": "ghcr.io/dgcosenza/binfmt@sha256:fd861da7b16b82acb69e9daff782d79a7c661ff46058df6e0bd3528339dd98c0",
+  "built_at_utc": "2026-12-22T20:19:03Z",
+  "image_digest": "dgcosenza/binfmt@sha256:bc9346e44a904ba8d4a9433e587ad572aa098b5c50a0b5dc40e2cdb43cffaa24",
+  "ghcr_digest": "ghcr.io/dgcosenza/binfmt@sha256:bc9346e44a904ba8d4a9433e587ad572aa098b5c50a0b5dc40e2cdb43cffaa24",
   "fixable_critical_high": 0,
   "unfixed_cves": []
 }
