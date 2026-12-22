@@ -163,7 +163,7 @@ jobs:
               -H 'X-GitHub-Api-Version: 2022-11-28' \
               "https://api.github.com/repos/tonistiigi/binfmt/contents/docker-bake.hcl?ref=${BINFMT_COMMIT}")"
             QEMU_VERSION="$(printf '%s\n' "$BAKE_HCL" \
-              | awk '/variable "QEMU_VERSION"/{f=1;next} f && /default/{gsub(/.*"|".*/, ""); print; exit}')"
+              | awk -F'"' '/variable "QEMU_VERSION"/{f=1;next} f && /default/{print $2; exit}')"
           fi
           [ -n "$QEMU_VERSION" ] || QEMU_VERSION="${QEMU_VERSION_DEFAULT}"
 
