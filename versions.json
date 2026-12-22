@@ -25,9 +25,9 @@
   "base_image": "scratch",
   "base_digest": "sha256:469c9ea410b9215eaee7976ba6c0639039b444be8e5d638f7abbada189971eb2",
   "build_date": "2026-12-22",
-  "built_at_utc": "2026-12-22T03:08:14Z",
-  "image_digest": "dgcosenza/binfmt@sha256:f3a0060defa1c6332abd132af929de0e8f6da3f2785fd924eb32c3c48e073ed8",
-  "ghcr_digest": "ghcr.io/dgcosenza/binfmt@sha256:f3a0060defa1c6332abd132af929de0e8f6da3f2785fd924eb32c3c48e073ed8",
+  "built_at_utc": "2026-12-22T17:29:06Z",
+  "image_digest": "dgcosenza/binfmt@sha256:fd861da7b16b82acb69e9daff782d79a7c661ff46058df6e0bd3528339dd98c0",
+  "ghcr_digest": "ghcr.io/dgcosenza/binfmt@sha256:fd861da7b16b82acb69e9daff782d79a7c661ff46058df6e0bd3528339dd98c0",
   "fixable_critical_high": 0,
   "unfixed_cves": []
 }
