@@ -133,10 +133,10 @@ ENV CGO_ENABLED=0 \
 RUN SHORT_REV="$(printf '%s' "${BINFMT_COMMIT}" | cut -c1-7)" \
     && rm -rf vendor \
     && go get \
-      github.com/moby/buildkit@latest \
-      go.opentelemetry.io/otel@latest \
-      go.opentelemetry.io/otel/trace@latest \
-      golang.org/x/sys@latest \
+      github.com/moby/buildkit@v0.35.2 \
+      go.opentelemetry.io/otel@v1.48.0 \
+      go.opentelemetry.io/otel/trace@v1.48.0 \
+      golang.org/x/sys@v0.51.0 \
     && go mod tidy \
     && mkdir -p /out \
     && GOARCH="${TARGETARCH:-amd64}" go build -trimpath \
