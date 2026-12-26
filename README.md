@@ -62,10 +62,10 @@ A source-built, multi-arch, `scratch`-based container image for **cross-platform
 | Base OS | `scratch (static binaries)` |
 | Architectures | `linux/amd64, linux/arm64` |
 | Uncompressed size (per arch) | `amd64: 31.6 MB, arm64: 80.3 MB` |
-| Last verified build (UTC) | `2026-12-25` |
-| Published multi-arch digest | `dgcosenza/binfmt@sha256:6a6a76d9784140abc9f39de8f3a7bbcc3eadb130f42e20eca964a3050021d5d4` |
-| GHCR mirror | `ghcr.io/dgcosenza/binfmt@sha256:6a6a76d9784140abc9f39de8f3a7bbcc3eadb130f42e20eca964a3050021d5d4` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/binfmt@sha256:6a6a76d9784140abc9f39de8f3a7bbcc3eadb130f42e20eca964a3050021d5d4` |
+| Last verified build (UTC) | `2026-12-26` |
+| Published multi-arch digest | `dgcosenza/binfmt@sha256:089df6273495a6c206b96520de003be815457a093e13e7f9c60f850c4c657e08` |
+| GHCR mirror | `ghcr.io/dgcosenza/binfmt@sha256:089df6273495a6c206b96520de003be815457a093e13e7f9c60f850c4c657e08` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/binfmt@sha256:089df6273495a6c206b96520de003be815457a093e13e7f9c60f850c4c657e08` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (0 upstream-unfixed) |
 <!-- versions:end -->
