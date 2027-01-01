@@ -1,1 +1,1 @@
-Source-built binfmt/QEMU user-mode static emulators on scratch, multi-arch, daily CVE-scanned.
+Installs static QEMU binfmt_misc emulators for cross-arch Docker builds. Scratch, 0 fixable CVEs.
