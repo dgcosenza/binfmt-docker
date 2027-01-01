@@ -31,6 +31,8 @@
 [![FNX Labs Catalog](https://img.shields.io/badge/catalog-FNX%20Labs-0b1020?logo=githubpages&logoColor=white)](https://dgcosenza.github.io/)
 [![Retention Policy](https://img.shields.io/endpoint?url=https%3A%2F%2Fdgcosenza.github.io%2Fbadges%2Fcatalog%2Fretention.json)](https://dgcosenza.github.io/#retention-policy)
 
+> **What it is for (DevOps, Git & Tooling):** Registers static QEMU user-mode emulators in Linux binfmt_misc so Docker Buildx and CI runners can build and execute cross-architecture containers such as arm64 on amd64 hosts.
+
 A source-built, multi-arch, `scratch`-based container image for **cross-platform `binfmt_misc` installation and static QEMU user-mode emulation** (drop-in replacement for `tonistiigi/binfmt`), maintained by **Daniel G. Cosenza from FNX Labs**.
 
 - **Docker Hub:** [`dgcosenza/binfmt`](https://hub.docker.com/r/dgcosenza/binfmt)
@@ -46,7 +48,7 @@ A source-built, multi-arch, `scratch`-based container image for **cross-platform
 `dgcosenza/binfmt` compiles both the [`tonistiigi/binfmt`](https://github.com/tonistiigi/binfmt) installer binary (with the latest patched Go toolchain, `CGO_ENABLED=0`) and all static QEMU linux-user emulators from official [`qemu/qemu`](https://github.com/qemu/qemu) source (including upstream `cpu-max-arm`, `preserve-argv0`, and Alpine `aports` patches) and packages only the verified static binaries into a zero-OS **`FROM scratch`** image for both `linux/amd64` and `linux/arm64`:
 
 - **Drop-in replacement for `tonistiigi/binfmt`:** Preserves `/usr/bin/binfmt` entrypoint, `/usr/bin/qemu-*` paths, `QEMU_PRESERVE_ARGV0=1`, and all CLI flags (`--install`, `--uninstall`, `--version`, `--mount`).
-- **Zero-OS `scratch` surface:** Ships only statically linked ELF binaries verified via `xx-verify --static` — zero shells, zero package managers, zero OS CVEs.
+- **Zero-OS `scratch` surface:** Ships only statically linked ELF binaries verified via `xx-verify --static` - zero shells, zero package managers, zero OS CVEs.
 - **Hardened supply chain:** Hadolint + Gitleaks + ShellCheck + Zizmor preflight, native multi-arch smoke tests (including live `binfmt_misc` register/uninstall round-trip), Dive layer-efficiency gate (`>= 95%`), Syft SPDX + CycloneDX SBOMs, Trivy + Grype (SBOM) zero-fixable all-severity gates, Cosign keyless OIDC signatures & SBOM attestations, SLSA Build L3 provenance, 3-registry mirror parity, and signed GitHub Releases.
 
 ---
@@ -83,8 +85,7 @@ Identical multi-arch OCI digests are published to **Docker Hub** (`dgcosenza/bin
 | `qemu-v<version>` | Moving | Latest verified rebuild of that QEMU release. |
 | `latest` | Moving | Latest verified multi-arch build tracking upstream `tonistiigi/binfmt` and QEMU. |
 
-
-**Retention policy:** Floating/series tags (`latest`, version series) and GitHub Releases are kept indefinitely; current + 2 prior upstream versions are protected; daily `*-YYYYMMDD` snapshots are retained for **30 days** (min 14) and `sha-*` tags for **14 days** (min 7), pruned weekly on Sundays — see the [FNX Labs Retention & Cleanup Policy](https://dgcosenza.github.io/#retention-policy).
+**Retention policy:** Floating/series tags (`latest`, version series) and GitHub Releases are kept indefinitely; current + 2 prior upstream versions are protected; daily `*-YYYYMMDD` snapshots are retained for **30 days** (min 14) and `sha-*` tags for **14 days** (min 7), pruned weekly on Sundays - see the [FNX Labs Retention & Cleanup Policy](https://dgcosenza.github.io/#retention-policy).
 ---
 
 ## Supported Architectures
